@@ -52,6 +52,27 @@
           "channel": "stable"
         }
       ]
+    },
+    {
+      "id": "timeos",
+      "name": "TimeOS",
+      "description": "Учёт времени использования приложений и синхронизация статистики с Windows.",
+      "icon": "https://raw.githubusercontent.com/wurados/wurados-catalog/main/icons/timeos.png",
+      "packageName": "local.timeos.tracker",
+      "repository": "wurados/wurados-timeos",
+      "certificateSha256": "88933bed0150c422bff3ab948fa73b1af5206bc621a060b9554d0cab951442ea",
+      "releases": [
+        {
+          "version": "1.2.1",
+          "versionCode": 5,
+          "apkUrl": "https://github.com/wurados/wurados-timeos/releases/download/v1.2.1/TimeOS.apk",
+          "size": 311981,
+          "sha256": "a19f8bbd046d4656e91ce74c1376a6b7483500becd66e27a2a2cb151107ce2a4",
+          "changes": "Первый выпуск TimeOS в WuradOS Store. Android-приложение использует прежний пакет и сертификат подписи, чтобы обновиться с версии 1.2 с сохранением локальной статистики и настроек синхронизации.",
+          "publishedAt": "2026-12-12T14:36:25Z",
+          "channel": "stable"
+        }
+      ]
     }
   ]
 }
