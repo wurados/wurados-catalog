@@ -84,6 +84,16 @@
       "certificateSha256": "16e182bb83b33135bb7efae2b0dd802f5150f4d37a4da5617b3e59bc918ead81",
       "releases": [
         {
+          "version": "1.2.1",
+          "versionCode": 4,
+          "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.2.1/Melon.apk",
+          "size": 2341664,
+          "sha256": "fe045fe514dc8d2fca5de9ae1f2b45b4122238c074baaac78c6e57263429dbdc",
+          "changes": "Ручное подключение по IP телефона, если домашняя сеть блокирует автообнаружение устройств. IP указан в настройках медиатеки.",
+          "publishedAt": "2026-12-20T02:26:38Z",
+          "channel": "stable"
+        },
+        {
           "version": "1.2.0",
           "versionCode": 3,
           "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.2.0/Melon.apk",
