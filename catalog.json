@@ -84,6 +84,16 @@
       "certificateSha256": "16e182bb83b33135bb7efae2b0dd802f5150f4d37a4da5617b3e59bc918ead81",
       "releases": [
         {
+          "version": "1.2.0",
+          "versionCode": 3,
+          "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.2.0/Melon.apk",
+          "size": 2341664,
+          "sha256": "a9afd74f923628da8e653c894d23f3436236d33f57a2fb24439c9598a65023d6",
+          "changes": "Приём плейлистов с ПК по домашнему Wi-Fi прямо в Melon. Треки сохраняются в выбранную папку, а плейлист сохраняет исходный порядок.",
+          "publishedAt": "2026-12-20T02:20:57Z",
+          "channel": "stable"
+        },
+        {
           "version": "1.1.0",
           "versionCode": 2,
           "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.1.0/Melon.apk",
