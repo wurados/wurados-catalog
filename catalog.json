@@ -84,6 +84,16 @@
       "certificateSha256": "16e182bb83b33135bb7efae2b0dd802f5150f4d37a4da5617b3e59bc918ead81",
       "releases": [
         {
+          "version": "1.3.9",
+          "versionCode": 14,
+          "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.9/Melon.apk",
+          "size": 2695816,
+          "sha256": "f7973554561bdc7465e2a530b96161101cdcab1e840f774a34a398d13af734ee",
+          "changes": "Исправлено завершение воспроизведения и медиасессии при удалении Melon из недавних приложений или смахивании уведомления на паузе. При сворачивании приложения и блокировке экрана воспроизведение продолжается.",
+          "publishedAt": "2026-12-20T08:27:02Z",
+          "channel": "stable"
+        },
+        {
           "version": "1.3.8",
           "versionCode": 13,
           "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.8/Melon.apk",
