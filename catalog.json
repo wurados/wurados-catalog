@@ -84,6 +84,16 @@
       "certificateSha256": "16e182bb83b33135bb7efae2b0dd802f5150f4d37a4da5617b3e59bc918ead81",
       "releases": [
         {
+          "version": "1.3.3",
+          "versionCode": 8,
+          "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.3/Melon.apk",
+          "size": 2578403,
+          "sha256": "503423d62e38e74fb1d3c44bf50d4fc55849a5b2384d06b789b237609b1f8af1",
+          "changes": "Исправлен импорт ZIP со старыми кодировками имён файлов. Ранее неудавшиеся импорты Melon повторит автоматически.",
+          "publishedAt": "2026-12-20T06:23:49Z",
+          "channel": "stable"
+        },
+        {
           "version": "1.3.2",
           "versionCode": 7,
           "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.2/Melon.apk",
