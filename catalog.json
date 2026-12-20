@@ -84,6 +84,16 @@
       "certificateSha256": "16e182bb83b33135bb7efae2b0dd802f5150f4d37a4da5617b3e59bc918ead81",
       "releases": [
         {
+          "version": "1.3.6",
+          "versionCode": 11,
+          "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.6/Melon.apk",
+          "size": 2585224,
+          "sha256": "da6c3c88bb63f45cb3559c014651de496c83e04248a2e98511e2c5e38481a4c2",
+          "changes": "Исправлен сбой при декодировании встроенных обложек. Обложки доступны для уже скачанных треков Opus, M4A, MP3 и FLAC.",
+          "publishedAt": "2026-12-20T07:12:50Z",
+          "channel": "stable"
+        },
+        {
           "version": "1.3.5",
           "versionCode": 10,
           "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.5/Melon.apk",
