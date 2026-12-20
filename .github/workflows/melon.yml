@@ -1,0 +1,42 @@
+name: Sync Melon
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 * * * *'
+permissions:
+  contents: write
+concurrency: melon-catalog
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published Android package and update catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=wurados/melon-releases
+          tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$tag" -R "$repo" -p release-metadata.json
+          meta=release-metadata.json
+          expected="https://github.com/$repo/releases/download/$tag/Melon.apk"
+          test "$(jq -r .release.apkUrl "$meta")" = "$expected"
+          test "$(jq -r .release.channel "$meta")" = stable
+          test "v$(jq -r .release.version "$meta")" = "$tag"
+          gh release download "$tag" -R "$repo" -p Melon.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          cert=$("$tools/apksigner" verify --print-certs Melon.apk | awk '/^Signer #[0-9]+ certificate SHA-256 digest:/ {print $NF}')
+          test "$cert" = "$(jq -r .certificateSha256 "$meta")"
+          code=$(jq -r .release.versionCode "$meta")
+          "$tools/aapt" dump badging Melon.apk > badging.txt
+          grep -F "package: name='os.wurad.melon' versionCode='$code' versionName='${tag#v}'" badging.txt
+          python3 tools/catalog.py add --id wurados-melon --metadata "$meta" --apk Melon.apk
+          python3 tools/catalog.py validate
+          if ! git diff --quiet -- catalog.json; then
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git commit -m "Melon $tag" -- catalog.json
+            git push
+          fi
