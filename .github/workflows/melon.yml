@@ -26,11 +26,13 @@ jobs:
           test "$(jq -r .release.channel "$meta")" = stable
           test "v$(jq -r .release.version "$meta")" = "$tag"
           gh release download "$tag" -R "$repo" -p Melon.apk
-          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-          cert=$("$tools/apksigner" verify --print-certs Melon.apk | awk '/^Signer #[0-9]+ certificate SHA-256 digest:/ {print $NF}')
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          set -x
+          cert=$("$tools/apksigner" verify --print-certs Melon.apk | tee /dev/stderr | awk '/^Signer #[0-9]+ certificate SHA-256 digest:/ {print $NF}')
           test "$cert" = "$(jq -r .certificateSha256 "$meta")"
           code=$(jq -r .release.versionCode "$meta")
           "$tools/aapt" dump badging Melon.apk > badging.txt
+          head -1 badging.txt
           grep -F "package: name='os.wurad.melon' versionCode='$code' versionName='${tag#v}'" badging.txt
           python3 tools/catalog.py add --id wurados-melon --metadata "$meta" --apk Melon.apk
           python3 tools/catalog.py validate
@@ -40,3 +42,4 @@ jobs:
             git commit -m "Melon $tag" -- catalog.json
             git push
           fi
+
