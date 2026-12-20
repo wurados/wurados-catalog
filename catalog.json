@@ -84,6 +84,16 @@
       "certificateSha256": "16e182bb83b33135bb7efae2b0dd802f5150f4d37a4da5617b3e59bc918ead81",
       "releases": [
         {
+          "version": "1.3.7",
+          "versionCode": 12,
+          "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.7/Melon.apk",
+          "size": 2585224,
+          "sha256": "ce96a64257ee8609fb11eaa0de40bccd3d937e745dd97d28a235580079541b80",
+          "changes": "Плейлисты на главной и в медиатеке отображаются плитками. На экране плейлиста теперь крупная обложка, кнопка воспроизведения и список треков в исходном порядке.",
+          "publishedAt": "2026-12-20T07:34:02Z",
+          "channel": "stable"
+        },
+        {
           "version": "1.3.6",
           "versionCode": 11,
           "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.6/Melon.apk",
