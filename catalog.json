@@ -84,6 +84,16 @@
       "certificateSha256": "16e182bb83b33135bb7efae2b0dd802f5150f4d37a4da5617b3e59bc918ead81",
       "releases": [
         {
+          "version": "1.3.5",
+          "versionCode": 10,
+          "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.5/Melon.apk",
+          "size": 2585224,
+          "sha256": "1bd9c0aa24e51b1c45bf642bd96073aee9da21a308a687ee2a51afb2276802f4",
+          "changes": "Исправлено чтение встроенных обложек Opus, M4A, MP3 и FLAC. Добавлено резервное чтение из выбранной музыкальной папки.",
+          "publishedAt": "2026-12-20T06:44:06Z",
+          "channel": "stable"
+        },
+        {
           "version": "1.3.4",
           "versionCode": 9,
           "apkUrl": "https://github.com/wurados/melon-releases/releases/download/v1.3.4/Melon.apk",
